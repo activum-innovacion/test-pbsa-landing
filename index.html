@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Residencia universitaria · Demo agente PBSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --negro: #1F1D1A;
+    --blanco: #F5F3F2;
+    --beige-1: #EBE3DB;
+    --beige-2: #D4C3B3;
+    --acento: #8E2D44;
+    --acento-dark: #6B1F32;
+    --negro-80: #4B4845;
+    --negro-50: #8F8D8C;
+    --beige-0: #FAF8F7;
+    --border-subtle: rgba(31,29,26,.10);
+    --border-default: rgba(31,29,26,.18);
+    --shadow-md: 0 4px 20px rgba(31,29,26,.12);
+    --shadow-lg: 0 8px 40px rgba(31,29,26,.14);
+    --ease: cubic-bezier(0.22,1,0.36,1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--blanco);
+    color: var(--negro);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+    z-index: 10;
+    background: rgba(245,243,242,.72);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nav .brand {
+    font-family: 'Albert Sans', 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    color: var(--negro);
+  }
+
+  .nav .links {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .nav .links a {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--negro-80);
+    text-decoration: none;
+    transition: opacity .15s var(--ease);
+  }
+
+  .nav .links a:hover { opacity: .75; }
+
+  .nav .cta {
+    background: var(--acento);
+    color: var(--blanco);
+    padding: 11px 24px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .3s var(--ease);
+  }
+
+  .nav .cta:hover { background: var(--acento-dark); }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 160px 48px 96px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(212,195,179,.35), transparent 45%),
+      radial-gradient(circle at 85% 70%, rgba(235,227,219,.5), transparent 50%);
+    z-index: 0;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--acento);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fade-up .5s var(--ease) .1s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Roboto Serif', serif;
+    font-weight: 300;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fade-up .6s var(--ease) .2s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--acento);
+  }
+
+  .hero p {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--negro-80);
+    margin: 0 auto 48px;
+    max-width: 560px;
+    opacity: 0;
+    animation: fade-up .6s var(--ease) .35s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: fade-up .6s var(--ease) .5s forwards;
+  }
+
+  .btn-primary {
+    background: var(--acento);
+    color: var(--blanco);
+    padding: 16px 32px;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .3s var(--ease);
+  }
+
+  .btn-primary:hover { background: var(--acento-dark); }
+
+  .btn-secondary {
+    border: 1px solid var(--border-default);
+    background: transparent;
+    color: var(--negro);
+    padding: 16px 32px;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: background .3s var(--ease);
+  }
+
+  .btn-secondary:hover { background: var(--beige-1); }
+
+  .hero-meta {
+    display: flex;
+    gap: 64px;
+    justify-content: center;
+    margin-top: 72px;
+    opacity: 0;
+    animation: fade-up .6s var(--ease) .65s forwards;
+  }
+
+  .hero-meta .item .num {
+    font-family: 'Roboto Serif', serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.1;
+  }
+
+  .hero-meta .item .lbl {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--negro-50);
+    margin-top: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 920px) {
+    .nav { padding: 20px 24px; }
+    .nav .links a:not(.cta) { display: none; }
+    .hero { padding: 128px 24px 64px; }
+    .hero-actions { flex-direction: column; width: 100%; }
+    .hero-actions a { width: 100%; text-align: center; }
+    .hero-meta { gap: 40px; flex-wrap: wrap; margin-top: 56px; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="nav">
+    <span class="brand">Residencia universitaria</span>
+    <div class="links">
+      <a href="#">Habitaciones</a>
+      <a href="#">Servicios</a>
+      <a href="#">Ubicación</a>
+      <a href="#" class="cta">Reservar plaza</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Residencia universitaria</p>
+      <h1>Vive tu etapa universitaria <em>como debe ser</em></h1>
+      <p>Habitaciones pensadas para estudiar y descansar, zonas comunes para conocer gente y un equipo que está cuando lo necesitas. Resuelve tus dudas al instante con nuestro asistente.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Solicitar información</a>
+        <a href="#" class="btn-secondary">Reservar una visita</a>
+      </div>
+      <div class="hero-meta">
+        <div class="item">
+          <div class="num">320</div>
+          <div class="lbl">Plazas disponibles</div>
+        </div>
+        <div class="item">
+          <div class="num">10 min</div>
+          <div class="lbl">Al campus</div>
+        </div>
+        <div class="item">
+          <div class="num">24/7</div>
+          <div class="lbl">Atención y seguridad</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+</body>
+</html>
